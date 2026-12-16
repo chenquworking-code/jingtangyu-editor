@@ -43,12 +43,12 @@ function toast(msg) {
 // ---------- 词库 ----------
 async function loadLexicon() {
   if (window.__JTY__) return window.__JTY__.lexicon;
-  const res = await fetch("data/lexicon.json");
+  const res = await fetch("data/lexicon.json", { cache: "no-cache" });
   if (!res.ok) throw new Error(res.status);
   const base = await res.json();
   let extra = [];
   try {
-    const r = await fetch("data/custom.csv");
+    const r = await fetch("data/custom.csv", { cache: "no-cache" });
     if (r.ok) extra = parseCsv(await r.text()).map((x) => tidy(x, toPinyin)).filter(Boolean);
   } catch { /* 没有 custom.csv 也能用 */ }
   return merge(base, extra);
