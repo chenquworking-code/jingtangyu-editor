@@ -48,10 +48,10 @@
 
 ```csv
 modern,jingtangyu,original,translit,origin,type,category,mode,note
-"酒馆、酒肆",哈拉巴特,خرابات,Kharābāt,波斯语,音译,文学叙事,context,苏菲诗歌意象
+"茶馆、茶舍",恰伊哈纳,چایخانه,Chāykhāna,波斯语,音译,文学叙事,auto,喝茶的铺子
 ```
 
-（这一行只演示格式，译名是临时拟的。）
+（这一行只演示格式，译名是临时拟的。加词前先在网页词库里搜一下，同名词条会盖掉内置的。）
 
 ## 《七星》150 词骨架
 
