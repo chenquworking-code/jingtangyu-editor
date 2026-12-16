@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>经堂语编写器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%231e5631%27/%3E%3Cpath d=%27M7 7h18v18H7z%27 fill=%27none%27 stroke=%27%23fcfdf7%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<meta name="description" content="把现代汉语草稿转成经堂语讲经体，并对照小儿经拼写。">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>经堂语编写器 <span class="ar" lang="zh-Arab" dir="rtl" aria-label="小儿经：经堂语">ݣٍْ‌تَانْ‌یُوِ</span></h1>
+  <button id="theme" class="plain" type="button">夜间</button>
+</header>
+
+<main>
+  <section class="write" aria-labelledby="h-write">
+    <div class="bar"><h2 id="h-write">草稿</h2><span id="count" class="hint"></span><button id="sample" class="plain" type="button">换示例</button></div>
+    <textarea id="editor" dir="auto" spellcheck="false" aria-labelledby="h-write" placeholder="写现代汉语就行，例如：真主让七颗行星运转，用爱情点亮心灵。"></textarea>
+    <div class="row">
+      <button id="convert" class="main" type="button">转成讲经体</button>
+      <button id="undo" type="button" disabled>撤销</button>
+      <label class="pick">注记
+        <select id="mode">
+          <option value="annotated">每处加注原文</option>
+          <option value="first">首次出现加注</option>
+          <option value="clean">不加注</option>
+          <option value="vocalized">加注带元音原文</option>
+          <option value="xiaoerjing">加注小儿经</option>
+        </select>
+      </label>
+    </div>
+    <details id="changes" hidden><summary></summary><ul></ul></details>
+    <details class="settings">
+      <summary>转换规则</summary>
+      <div id="rules"></div>
+    </details>
+  </section>
+
+  <section class="read" aria-labelledby="h-read">
+    <h2 id="h-read" class="sr">排版</h2>
+    <div class="tabs" role="tablist" aria-label="排版方式">
+      <button role="tab" type="button" data-view="text" aria-controls="out">讲经体</button>
+      <button role="tab" type="button" data-view="xej" aria-controls="out">小儿经</button>
+      <button role="tab" type="button" data-view="pair" aria-controls="out">逐词对照</button>
+    </div>
+    <div class="page"><div id="out" role="tabpanel" tabindex="0"></div></div>
+    <p id="tip" class="hint"></p>
+    <div class="row">
+      <button id="copy" type="button">复制</button>
+      <button id="copy-iso" type="button">复制（防错位）</button>
+      <button id="card" type="button">下载网页卡片</button>
+    </div>
+  </section>
+
+  <section class="lex" aria-labelledby="h-lex">
+    <div class="bar"><h2 id="h-lex">词库</h2><input id="search" type="search" placeholder="搜汉字、原文或转写" aria-label="搜索词库"></div>
+    <div id="cats" class="cats" role="group" aria-label="词库分类"></div>
+    <div id="chips" class="chips"></div>
+    <p id="found" class="hint"></p>
+    <div class="row">
+      <button id="add" type="button">加词条</button>
+      <button id="import" type="button">导入</button>
+      <button id="export-json" type="button">导出全部 JSON</button>
+      <button id="export-csv" type="button">导出我的词条 CSV</button>
+      <input id="file" type="file" accept=".json,.csv,application/json,text/csv" hidden>
+    </div>
+  </section>
+</main>
+
+<dialog id="entry">
+  <form method="dialog">
+    <h2>加词条</h2>
+    <label>经堂语<input name="jingtangyu" required autocomplete="off"></label>
+    <label>现代词（多个用顿号隔开）<input name="modern" autocomplete="off"></label>
+    <label>原文<input name="original" dir="auto" autocomplete="off"></label>
+    <label>语源<select name="origin"><option>阿拉伯语</option><option>波斯语</option><option>汉语</option><option>察合台语</option></select></label>
+    <label>类型<select name="type"><option value="音译">音译（小儿经里写原文）</option><option value="意译">意译（小儿经里按读音拼）</option><option value="汉语词">汉语词</option></select></label>
+    <label>备注<input name="note" autocomplete="off"></label>
+    <div class="row"><button class="main" value="ok">保存词条</button><button value="cancel" formnovalidate>取消</button></div>
+  </form>
+</dialog>
+
+<dialog id="reading">
+  <form method="dialog">
+    <h2>改读音</h2>
+    <div id="reading-rows"></div>
+    <div class="row"><button class="main" value="ok">保存读音</button><button value="cancel" formnovalidate>取消</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/vendor/pinyin-pro.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
